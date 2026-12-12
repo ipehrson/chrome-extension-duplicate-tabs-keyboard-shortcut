@@ -37,7 +37,7 @@ These two combinations were picked because Chrome accepts them: it silently refu
 
 ### From the Chrome Web Store
 
-Not published yet. After the listing is live, set `CHROME_WEB_STORE_LISTING_URL` in `lib/listing.js` and paste the public URL here.
+[Duplicate Tab Shortcut](https://chromewebstore.google.com/detail/duplicate-tab-shortcut/dblabkekiddmcinbogjmpffcplncndli) — item id `dblabkekiddmcinbogjmpffcplncndli`.
 
 ### From source
 
@@ -213,11 +213,17 @@ duplicate-tab-shortcut/
 
 ### Release steps
 
-1. **First time only:** create the item in the [developer console](https://chrome.google.com/webstore/devconsole), upload `npm run package` zip, complete listing/privacy, and publish manually.
-2. Copy the item id into GitHub secret `CHROME_EXTENSION_ID` and set the listing URL in `lib/listing.js` (footer link).
-3. For later releases: bump `"version"` in `manifest.json` (and `package.json`), commit to `main`, then push the matching tag or use **Run workflow**.
+1. Bump `"version"` in `manifest.json` (and `package.json`) — must be **higher** than the version already on the store.
+2. Commit to `main`, then push the matching tag or use **Run workflow** (see above).
 
-**Repo secrets** (Settings → Secrets and variables → Actions): `CHROME_EXTENSION_ID`, `CHROME_CLIENT_ID`, `CHROME_CLIENT_SECRET`, `CHROME_REFRESH_TOKEN` (same Google Cloud OAuth setup as other extensions; refresh token from `npx chrome-webstore-upload-keys`).
+**Repo secrets** (Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+| --- | --- |
+| `CHROME_EXTENSION_ID` | `dblabkekiddmcinbogjmpffcplncndli` |
+| `CHROME_CLIENT_ID` | Google Cloud OAuth client (Desktop app) |
+| `CHROME_CLIENT_SECRET` | Same OAuth client |
+| `CHROME_REFRESH_TOKEN` | `npx chrome-webstore-upload-keys` (same token as other extensions on this account is fine) |
 
 Local package only: `npm run package` → `dist/duplicate-tab-shortcut-<version>.zip`.
 

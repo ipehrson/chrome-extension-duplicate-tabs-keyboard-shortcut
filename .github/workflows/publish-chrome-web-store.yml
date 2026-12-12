@@ -3,7 +3,7 @@ name: Publish to Chrome Web Store
 # Builds dist/*.zip (npm run package) and uploads + publishes to the store.
 #
 # Required repo secrets (Settings → Secrets and variables → Actions):
-#   CHROME_EXTENSION_ID   — item id from the dev console (after first manual listing)
+#   CHROME_EXTENSION_ID   — dblabkekiddmcinbogjmpffcplncndli
 #   CHROME_CLIENT_ID      — Google Cloud OAuth (Desktop app)
 #   CHROME_CLIENT_SECRET
 #   CHROME_REFRESH_TOKEN  — from: npx chrome-webstore-upload-keys
