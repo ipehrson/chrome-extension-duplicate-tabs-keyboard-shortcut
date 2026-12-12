@@ -1,6 +1,5 @@
 import { normalizeSettings } from './lib/settings.js';
 import { formatTabCount } from './lib/duplicate-plan.js';
-
 const SHORTCUTS_PAGE = 'chrome://extensions/shortcuts';
 
 const elements = {

@@ -37,7 +37,7 @@ These two combinations were picked because Chrome accepts them: it silently refu
 
 ### From the Chrome Web Store
 
-Not published yet. Update this section with the listing URL once the item is live.
+[Duplicate Tab Shortcut](https://chromewebstore.google.com/detail/duplicate-tab-shortcut/dblabkekiddmcinbogjmpffcplncndli) — item id `dblabkekiddmcinbogjmpffcplncndli`.
 
 ### From source
 
@@ -196,6 +196,37 @@ duplicate-tab-shortcut/
 - Chrome (version 88+)
 - Microsoft Edge (Chromium-based)
 - Other Chromium-based browsers that support Manifest V3 and the `commands` API
+
+## Releasing to the Chrome Web Store
+
+### When the publish workflow runs
+
+**Pushing to `main` does not publish.** The Chrome Web Store upload only runs when:
+
+1. **You push a version tag** whose name is `v` plus the manifest version (manifest `1.0.1` → tag `v1.0.1`):
+
+   ```bash
+   git tag v1.0.1 && git push origin v1.0.1
+   ```
+
+2. **You run it manually** — repo **Actions** → **Publish to Chrome Web Store** → **Run workflow**.
+
+### Release steps
+
+1. Bump `"version"` in `manifest.json` (and `package.json`) and commit to `main`. The new version must be **higher** than the live store build (live as of 2026-12-11: **1.0.0**; this branch ships **1.0.1**).
+2. Push the matching tag (see above) or use **Run workflow**.
+3. Watch the Action; after Google approves the submission, store installs update on their usual schedule.
+
+**One-time:** add these secrets under the repo’s **Settings → Secrets and variables → Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `CHROME_EXTENSION_ID` | `dblabkekiddmcinbogjmpffcplncndli` |
+| `CHROME_CLIENT_ID` | Google Cloud OAuth client (Desktop app) |
+| `CHROME_CLIENT_SECRET` | Same OAuth client |
+| `CHROME_REFRESH_TOKEN` | `npx chrome-webstore-upload-keys` (same token as other extensions on this account is fine) |
+
+Local package only: `npm run package` → `dist/duplicate-tab-shortcut-<version>.zip`.
 
 ## Known Limitations
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Duplicate Tab Shortcut",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Duplicate the current tab, or every selected tab, with a keyboard shortcut instead of right-clicking the tab strip.",
   "permissions": [
     "storage"
