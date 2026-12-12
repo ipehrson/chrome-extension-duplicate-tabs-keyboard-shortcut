@@ -213,10 +213,11 @@ duplicate-tab-shortcut/
 
 ### Release steps
 
-1. Bump `"version"` in `manifest.json` (and `package.json`) — must be **higher** than the version already on the store.
-2. Commit to `main`, then push the matching tag or use **Run workflow** (see above).
+1. Bump `"version"` in `manifest.json` (and `package.json`) and commit to `main`. The new version must be **higher** than the live store build (live as of 2026-12-11: **1.0.0**; this branch ships **1.0.1**).
+2. Push the matching tag (see above) or use **Run workflow**.
+3. Watch the Action; after Google approves the submission, store installs update on their usual schedule.
 
-**Repo secrets** (Settings → Secrets and variables → Actions):
+**One-time:** add these secrets under the repo’s **Settings → Secrets and variables → Actions**:
 
 | Secret | Value |
 | --- | --- |
