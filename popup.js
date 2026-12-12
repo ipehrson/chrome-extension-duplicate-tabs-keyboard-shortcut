@@ -1,5 +1,6 @@
 import { normalizeSettings } from './lib/settings.js';
 import { formatTabCount } from './lib/duplicate-plan.js';
+import { CHROME_WEB_STORE_LISTING_URL } from './lib/listing.js';
 
 const SHORTCUTS_PAGE = 'chrome://extensions/shortcuts';
 
@@ -159,5 +160,12 @@ document.addEventListener('DOMContentLoaded', async () => {
           showStatus('Could not save your settings', 'error');
         });
     });
+  }
+
+  const storeFooter = document.getElementById('store-footer');
+  const storeLink = document.getElementById('store-listing-link');
+  if (CHROME_WEB_STORE_LISTING_URL && storeFooter && storeLink) {
+    storeLink.href = CHROME_WEB_STORE_LISTING_URL;
+    storeFooter.hidden = false;
   }
 });

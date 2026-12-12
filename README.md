@@ -37,7 +37,7 @@ These two combinations were picked because Chrome accepts them: it silently refu
 
 ### From the Chrome Web Store
 
-Not published yet. Update this section with the listing URL once the item is live.
+Not published yet. After the listing is live, set `CHROME_WEB_STORE_LISTING_URL` in `lib/listing.js` and paste the public URL here.
 
 ### From source
 
@@ -196,6 +196,16 @@ duplicate-tab-shortcut/
 - Chrome (version 88+)
 - Microsoft Edge (Chromium-based)
 - Other Chromium-based browsers that support Manifest V3 and the `commands` API
+
+## Releasing to the Chrome Web Store
+
+1. **First time only:** create the item in the [developer console](https://chrome.google.com/webstore/devconsole), upload `npm run package` zip, complete listing/privacy, and publish manually.
+2. Copy the item id into GitHub secret `CHROME_EXTENSION_ID` and set the listing URL in `lib/listing.js` (footer link).
+3. For later releases: bump `"version"` in `manifest.json`, commit, tag `v<x.y.z>`, push the tag (or run **Publish to Chrome Web Store** manually).
+
+**Repo secrets** (Settings → Secrets and variables → Actions): `CHROME_EXTENSION_ID`, `CHROME_CLIENT_ID`, `CHROME_CLIENT_SECRET`, `CHROME_REFRESH_TOKEN` (same Google Cloud OAuth setup as other extensions; refresh token from `npx chrome-webstore-upload-keys`).
+
+Local package only: `npm run package` → `dist/duplicate-tab-shortcut-<version>.zip`.
 
 ## Known Limitations
 

@@ -1,6 +1,6 @@
 {
   "name": "duplicate-tab-shortcut",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Chrome extension that duplicates the selected tab(s) with a keyboard shortcut.",
