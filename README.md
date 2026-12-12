@@ -199,9 +199,23 @@ duplicate-tab-shortcut/
 
 ## Releasing to the Chrome Web Store
 
+### When the publish workflow runs
+
+**Pushing to `main` does not publish.** The Chrome Web Store upload only runs when:
+
+1. **You push a version tag** whose name is `v` plus the manifest version (manifest `1.0.1` → tag `v1.0.1`):
+
+   ```bash
+   git tag v1.0.1 && git push origin v1.0.1
+   ```
+
+2. **You run it manually** — repo **Actions** → **Publish to Chrome Web Store** → **Run workflow**.
+
+### Release steps
+
 1. **First time only:** create the item in the [developer console](https://chrome.google.com/webstore/devconsole), upload `npm run package` zip, complete listing/privacy, and publish manually.
 2. Copy the item id into GitHub secret `CHROME_EXTENSION_ID` and set the listing URL in `lib/listing.js` (footer link).
-3. For later releases: bump `"version"` in `manifest.json`, commit, tag `v<x.y.z>`, push the tag (or run **Publish to Chrome Web Store** manually).
+3. For later releases: bump `"version"` in `manifest.json` (and `package.json`), commit to `main`, then push the matching tag or use **Run workflow**.
 
 **Repo secrets** (Settings → Secrets and variables → Actions): `CHROME_EXTENSION_ID`, `CHROME_CLIENT_ID`, `CHROME_CLIENT_SECRET`, `CHROME_REFRESH_TOKEN` (same Google Cloud OAuth setup as other extensions; refresh token from `npx chrome-webstore-upload-keys`).
 
