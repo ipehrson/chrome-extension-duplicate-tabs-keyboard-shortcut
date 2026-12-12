@@ -8,8 +8,8 @@ name: Publish to Chrome Web Store
 #   CHROME_CLIENT_SECRET
 #   CHROME_REFRESH_TOKEN  — from: npx chrome-webstore-upload-keys
 #
-# First-time: upload version 1.x manually in the dev console, then use API/CI for updates.
-# Release: bump manifest.json version, commit, then:
+# Live store version was 1.0.0; next uploads must bump manifest.json first.
+# Release: bump version, commit, then:
 #   git tag v1.0.1 && git push origin v1.0.1
 
 on:
